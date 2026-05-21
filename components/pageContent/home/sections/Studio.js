@@ -15,7 +15,6 @@ function renderBodyWithEmphasis(body, emphasis) {
 }
 
 function DesktopStudio({ data }) {
-  const stats = data.stats || [];
   const capabilities = data.capabilities || [];
   return (
     <div style={{ height: '150vh' }}>
@@ -43,18 +42,6 @@ function DesktopStudio({ data }) {
             }}>
               {renderBodyWithEmphasis(data.body, data.bodyEmphasis)}
             </p>
-            <div style={{
-              marginTop: 40, display: 'flex', gap: 24,
-              fontFamily: FONTS.mono,
-              fontSize: 11, letterSpacing: '0.06em', color: `${p.bg}99`,
-            }}>
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <div style={{ color: p.bg }}>{s.label}</div>
-                  <div style={{ marginTop: 4 }}>{s.value}</div>
-                </div>
-              ))}
-            </div>
           </div>
           <div style={{ gridColumn: '7 / span 6' }}>
             {capabilities.map((c, i) => (
@@ -67,7 +54,7 @@ function DesktopStudio({ data }) {
               }}>
                 <div style={{
                   fontFamily: FONTS.mono,
-                  fontSize: 12, letterSpacing: '0.1em',
+                  fontSize: 9.6, letterSpacing: '0.1em',
                   color: p.accent,
                 }}>/{c.label}</div>
                 <div style={{
@@ -86,7 +73,6 @@ function DesktopStudio({ data }) {
 }
 
 function MobileStudio({ data }) {
-  const stats = data.stats || [];
   const capabilities = data.capabilities || [];
   return (
     <div>
@@ -111,23 +97,6 @@ function MobileStudio({ data }) {
           {renderBodyWithEmphasis(data.body, data.bodyEmphasis)}
         </p>
 
-        <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16,
-          padding: '16px 0',
-          borderTop: `1px solid ${p.bg}22`,
-          borderBottom: `1px solid ${p.bg}22`,
-          fontFamily: FONTS.mono,
-          fontSize: 10, letterSpacing: '0.06em', color: `${p.bg}99`,
-          marginBottom: 32,
-        }}>
-          {stats.map((s) => (
-            <div key={s.label}>
-              <div style={{ color: p.bg }}>{s.label}</div>
-              <div style={{ marginTop: 4 }}>{s.value}</div>
-            </div>
-          ))}
-        </div>
-
         {capabilities.map((c, i) => (
           <div key={c.label} style={{
             padding: '16px 0',
@@ -135,7 +104,7 @@ function MobileStudio({ data }) {
           }}>
             <div style={{
               fontFamily: FONTS.mono,
-              fontSize: 11, letterSpacing: '0.1em',
+              fontSize: 8.8, letterSpacing: '0.1em',
               color: p.accent, marginBottom: 6,
             }}>/{c.label}</div>
             <div style={{
