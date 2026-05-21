@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { FONTS, PALETTE } from '../../../../data/tokens';
 import { HOME } from '../../../../data/home';
 import SanityImage from '../../../primitives/SanityImage';
@@ -7,25 +8,31 @@ const p = PALETTE;
 const imageRevealCSS = `
   .tfs-feat-img[data-reveal] {
     opacity: 0;
-    transform: translateY(52px);
-    transition: opacity 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                transform 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translateX(var(--slide-x, -120px)) translateY(32px) scale(0.86);
+    transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
+  }
+  .tfs-feat-img[data-reveal][data-dir="right"] {
+    --slide-x: 120px;
+  }
+  .tfs-feat-img[data-reveal][data-dir="left"] {
+    --slide-x: -120px;
   }
   .tfs-feat-img[data-reveal][data-revealed="1"] {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0) translateY(0) scale(1);
   }
   .tfs-feat-img[data-mreveal] {
     opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translateY(100px) scale(0.84);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
   }
   .tfs-feat-img[data-mreveal][data-revealed="1"] {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 `;
 
@@ -69,14 +76,14 @@ function PhonePlaceholder({ caption, size = 220 }) {
   );
 }
 
-function FeatureImage({ layer, variant }) {
+function FeatureImage({ layer, variant, bg, sizeOverride }) {
   const isMobile = variant === 'mobile';
-  const size = isMobile ? 160 : 220;
+  const size = sizeOverride ?? (isMobile ? 518 : 713);
   const hasImage = layer.image?.url;
 
   if (hasImage) {
     return (
-      <div style={{ maxWidth: size, margin: '0 auto' }}>
+      <div style={{ maxWidth: size, margin: '0 auto', background: bg || 'transparent', borderRadius: 24 }}>
         <SanityImage
           source={layer.image}
           alt={layer.imageAlt || layer.imageCaption || ''}
@@ -119,10 +126,11 @@ function DesktopLayer({ layer, i }) {
       <div
         className="tfs-feat-img"
         data-reveal
+        data-dir={reversed ? 'right' : 'left'}
         data-reveal-delay={baseDelay}
         style={{ gridColumn: imgCol, gridRow: 1, display: 'flex', justifyContent: 'center' }}
       >
-        <FeatureImage layer={layer} variant="desktop" />
+        <FeatureImage layer={layer} variant="desktop" bg={i === 0 ? p.fg : undefined} sizeOverride={i === 1 ? 357 : undefined} />
       </div>
 
       {/* Text */}
@@ -229,15 +237,33 @@ function MobileLayer({ layer, i }) {
         className="tfs-feat-img"
         data-mreveal
         data-mreveal-delay={baseDelay + 320}
-        style={{ marginTop: 32 }}
+        style={{ marginTop: 32, ...(i === 0 ? { marginLeft: -20, marginRight: -20 } : {}) }}
       >
-        <FeatureImage layer={layer} variant="mobile" />
+        <FeatureImage layer={layer} variant="mobile" bg={i === 0 ? p.fg : undefined} sizeOverride={i === 0 ? 596 : i === 1 ? 259 : undefined} />
       </div>
     </div>
   );
 }
 
+function useFeatImageReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.tfs-feat-img[data-reveal], .tfs-feat-img[data-mreveal]');
+    if (!els.length) return;
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const delay = parseInt(e.target.dataset.revealDelay || e.target.dataset.mrevealDelay || '0', 10);
+        setTimeout(() => { e.target.dataset.revealed = '1'; }, delay);
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+}
+
 function DesktopFeatures({ data }) {
+  useFeatImageReveal();
   const layers = data.layers || [];
   return (
     <section style={{
@@ -264,6 +290,7 @@ function DesktopFeatures({ data }) {
 }
 
 function MobileFeatures({ data }) {
+  useFeatImageReveal();
   const layers = data.layers || [];
   return (
     <section style={{
