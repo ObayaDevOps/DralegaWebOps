@@ -20,10 +20,19 @@ export async function getStaticProps() {
       workSection: cms.workSection,
       studioSection: cms.studioSection,
       startSection: cms.startSection,
-      featuresSection: cms.featuresSection,
     } : null,
     HOME,
   );
+
+  if (cms?.featuresSection?.layers?.length) {
+    data.featuresSection = {
+      ...HOME.featuresSection,
+      layers: HOME.featuresSection.layers.map((layer, i) => {
+        const img = cms.featuresSection.layers[i]?.image;
+        return img?.url ? { ...layer, image: img } : layer;
+      }),
+    };
+  }
   const projects = cms && cms.featuredProjects && cms.featuredProjects.length
     ? cms.featuredProjects
     : PROJECTS;
