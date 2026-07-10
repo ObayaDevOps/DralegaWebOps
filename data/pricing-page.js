@@ -3,7 +3,7 @@ export const PRICING_PAGE = {
   heading: 'Honest prices.',
   headingEmphasis: 'No surprises.',
   subheading:
-    'Prices in USD. Payment plans available for Ugandan clients — 50% upfront, 50% on launch. ' +
+    'Prices in USD. Payment plans available for Ugandan clients: 50% upfront, 50% on launch. ' +
     'All prices are starting points; the final number depends on scope.',
   tiers: [
     {
@@ -83,11 +83,11 @@ export const PRICING_PAGE = {
     },
   ],
   allTiersInclude: [
-    'Bespoke design — no templates, no clones',
+    'Bespoke design: no templates, no clones',
     'Sanity CMS setup and training',
     'Payment rails integration',
     'WhatsApp Business API integration',
-    'Discoverability — SEO + GEO + structured data',
+    'Discoverability: SEO + GEO + structured data',
     '3 months aftercare',
     'CMS training on launch day',
   ],
@@ -96,7 +96,7 @@ export const PRICING_PAGE = {
     'Final year project or thesis site: from $500.',
   cta: {
     heading: 'Not sure which tier fits?',
-    subheading: 'Book a 20-minute call. We’ll figure it out together.',
+    subheading: 'Book a 30-minute call. We’ll figure it out together.',
     primary: {label: 'BOOK A FREE CALL', href: '/contact'},
   },
 };

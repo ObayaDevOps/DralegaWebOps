@@ -40,7 +40,7 @@ function ProjectVisual({ proj, variant, ratioOverride }) {
   const pad   = variant === 'mobile' ? '10px 12px' : '14px 16px';
   const fSize = variant === 'mobile' ? 10 : 11;
 
-  // Wide tiles: natural sizing — no fixed aspect ratio, no cropping
+  // Wide tiles: natural sizing, no fixed aspect ratio, no cropping
   if (isWide) {
     return (
       <div

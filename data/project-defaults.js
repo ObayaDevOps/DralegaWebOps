@@ -14,7 +14,7 @@ export const PROJECT_DEFAULTS = {
     'Clear information architecture, fast load times, and payment rails that actually work locally.',
   approach: [
     block(
-      'We started with the user journey — specifically how a Ugandan customer moves from discovery to checkout. ' +
+      'We started with the user journey: specifically how a Ugandan customer moves from discovery to checkout. ' +
       'Most templates assume Western infrastructure. This site was built from first principles.',
     ),
     block(
@@ -23,7 +23,7 @@ export const PROJECT_DEFAULTS = {
     ),
     block(
       'Every technical decision was made to serve the user first, the brand second, and the developer last. ' +
-      'The stack is boring on purpose — stable, fast, and maintainable.',
+      'The stack is boring on purpose: stable, fast, and maintainable.',
     ),
   ],
   buildDetails: [

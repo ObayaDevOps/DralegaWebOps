@@ -86,7 +86,7 @@ export const HOME = {
       },
       {
         q: 'Do you handle Uganda payment methods?',
-        a: "Yes — MTN MoMo, Airtel Money, and Pesapal are all in our stack. We've built payment flows that work for Ugandan customers out of the box, including mobile-first checkout and USSD fallbacks where relevant.",
+        a: "Yes: MTN MoMo, Airtel Money, and Pesapal are all in our stack. We've built payment flows that work for Ugandan customers out of the box, including mobile-first checkout and USSD fallbacks where relevant.",
       },
       {
         q: 'I already have a website. Can you redesign it?',
@@ -98,7 +98,7 @@ export const HOME = {
       },
       {
         q: 'Do you work with clients outside Uganda?',
-        a: "We do. We've worked with clients across East Africa and remotely with teams in Europe and North America. Time zones haven't been a problem — we overlap well with most.",
+        a: "We do. We've worked with clients across East Africa and remotely with teams in Europe and North America. Time zones haven't been a problem; we overlap well with most.",
       },
     ],
   },

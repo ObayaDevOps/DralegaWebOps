@@ -7,7 +7,7 @@ export const CONTACT_PAGE = {
     {
       number: '/01 — CALL',
       label: 'CALL',
-      title: 'Book a 20-minute call',
+      title: 'Book a 30-minute call',
       body:
         'One call. We figure out what you’re actually trying to do. No pitch, no deck, no pressure. ' +
         'Book a slot that works for you.',

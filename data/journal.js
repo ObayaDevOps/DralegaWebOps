@@ -32,7 +32,7 @@ export const JOURNAL_POSTS = [
     title: 'The case against WordPress for Ugandan SMEs in 2026.',
     date: '2026-03-14',
     tags: ['ENGINEERING', 'CMS'],
-    blurb: 'WordPress still powers 40% of the web. It shouldn’t power your business. The maintenance burden, the security surface, and the performance ceiling — all of it.',
+    blurb: 'WordPress still powers 40% of the web. It shouldn’t power your business. The maintenance burden, the security surface, and the performance ceiling: all of it.',
     readTime: 8,
   },
   {
@@ -41,7 +41,7 @@ export const JOURNAL_POSTS = [
     title: 'What WhatsApp Business API can actually do for your business.',
     date: '2026-02-20',
     tags: ['WHATSAPP', 'OPERATIONS'],
-    blurb: 'Not the app. The API. Order notifications, two-way conversations, abandoned cart nudges — run from your phone, at scale.',
+    blurb: 'Not the app. The API. Order notifications, two-way conversations, abandoned cart nudges: run from your phone, at scale.',
     readTime: 7,
   },
   {
@@ -50,7 +50,7 @@ export const JOURNAL_POSTS = [
     title: 'Designing for the boda economy: drop-pin addresses and last-mile UX.',
     date: '2026-02-05',
     tags: ['UX', 'DESIGN'],
-    blurb: 'Kampala’s streets don’t have postcodes. Western checkout forms break. Here’s how we solve it — and why it matters more than most developers realise.',
+    blurb: 'Kampala’s streets don’t have postcodes. Western checkout forms break. Here’s how we solve it, and why it matters more than most developers realise.',
     readTime: 9,
   },
   {
@@ -68,7 +68,7 @@ export const JOURNAL_POSTS = [
     title: 'How to make your business website show up in ChatGPT recommendations.',
     date: '2026-01-08',
     tags: ['GEO', 'SEO'],
-    blurb: 'GEO — Generative Engine Optimisation. Your customers are asking AI assistants for recommendations. Here’s the technical and content work that gets you cited.',
+    blurb: 'GEO: Generative Engine Optimisation. Your customers are asking AI assistants for recommendations. Here’s the technical and content work that gets you cited.',
     readTime: 10,
   },
   {

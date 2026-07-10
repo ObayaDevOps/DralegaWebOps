@@ -11,9 +11,9 @@ const PROJECTS_SEED = [
     span: 'wide',
     brief: 'The client needed a site that could compete with international work while operating in the Ugandan market. Clear information architecture, fast load times, and payment rails that actually work locally.',
     approach: [
-      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey — specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
+      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey: specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
       {_type: 'block', _key: 'a2', style: 'normal', children: [{_type: 'span', _key: 's2', text: 'The design direction was editorial: generous whitespace, a restrained type palette, and deliberate scale shifts between display and body type. No decoration for its own sake.', marks: []}]},
-      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose — stable, fast, and maintainable.', marks: []}]},
+      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose: stable, fast, and maintainable.', marks: []}]},
     ],
     buildDetails: [
       {_key: 'b1', key: 'Framework', value: 'Next.js'},
@@ -41,9 +41,9 @@ const PROJECTS_SEED = [
     span: 'half',
     brief: 'The client needed a site that could compete with international work while operating in the Ugandan market. Clear information architecture, fast load times, and payment rails that actually work locally.',
     approach: [
-      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey — specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
+      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey: specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
       {_type: 'block', _key: 'a2', style: 'normal', children: [{_type: 'span', _key: 's2', text: 'The design direction was editorial: generous whitespace, a restrained type palette, and deliberate scale shifts between display and body type. No decoration for its own sake.', marks: []}]},
-      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose — stable, fast, and maintainable.', marks: []}]},
+      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose: stable, fast, and maintainable.', marks: []}]},
     ],
     buildDetails: [
       {_key: 'b1', key: 'Framework', value: 'Next.js'},
@@ -71,9 +71,9 @@ const PROJECTS_SEED = [
     span: 'half',
     brief: 'The client needed a site that could compete with international work while operating in the Ugandan market. Clear information architecture, fast load times, and payment rails that actually work locally.',
     approach: [
-      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey — specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
+      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey: specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
       {_type: 'block', _key: 'a2', style: 'normal', children: [{_type: 'span', _key: 's2', text: 'The design direction was editorial: generous whitespace, a restrained type palette, and deliberate scale shifts between display and body type. No decoration for its own sake.', marks: []}]},
-      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose — stable, fast, and maintainable.', marks: []}]},
+      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose: stable, fast, and maintainable.', marks: []}]},
     ],
     buildDetails: [
       {_key: 'b1', key: 'Framework', value: 'Next.js'},
@@ -101,9 +101,9 @@ const PROJECTS_SEED = [
     span: 'wide',
     brief: 'The client needed a site that could compete with international work while operating in the Ugandan market. Clear information architecture, fast load times, and payment rails that actually work locally.',
     approach: [
-      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey — specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
+      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey: specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
       {_type: 'block', _key: 'a2', style: 'normal', children: [{_type: 'span', _key: 's2', text: 'The design direction was editorial: generous whitespace, a restrained type palette, and deliberate scale shifts between display and body type. No decoration for its own sake.', marks: []}]},
-      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose — stable, fast, and maintainable.', marks: []}]},
+      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose: stable, fast, and maintainable.', marks: []}]},
     ],
     buildDetails: [
       {_key: 'b1', key: 'Framework', value: 'Next.js'},
@@ -131,9 +131,9 @@ const PROJECTS_SEED = [
     span: 'third',
     brief: 'The client needed a site that could compete with international work while operating in the Ugandan market. Clear information architecture, fast load times, and payment rails that actually work locally.',
     approach: [
-      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey — specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
+      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey: specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
       {_type: 'block', _key: 'a2', style: 'normal', children: [{_type: 'span', _key: 's2', text: 'The design direction was editorial: generous whitespace, a restrained type palette, and deliberate scale shifts between display and body type. No decoration for its own sake.', marks: []}]},
-      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose — stable, fast, and maintainable.', marks: []}]},
+      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose: stable, fast, and maintainable.', marks: []}]},
     ],
     buildDetails: [
       {_key: 'b1', key: 'Framework', value: 'Next.js'},
@@ -161,9 +161,9 @@ const PROJECTS_SEED = [
     span: 'third',
     brief: 'The client needed a site that could compete with international work while operating in the Ugandan market. Clear information architecture, fast load times, and payment rails that actually work locally.',
     approach: [
-      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey — specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
+      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey: specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
       {_type: 'block', _key: 'a2', style: 'normal', children: [{_type: 'span', _key: 's2', text: 'The design direction was editorial: generous whitespace, a restrained type palette, and deliberate scale shifts between display and body type. No decoration for its own sake.', marks: []}]},
-      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose — stable, fast, and maintainable.', marks: []}]},
+      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose: stable, fast, and maintainable.', marks: []}]},
     ],
     buildDetails: [
       {_key: 'b1', key: 'Framework', value: 'Next.js'},
@@ -191,9 +191,9 @@ const PROJECTS_SEED = [
     span: 'third',
     brief: 'The client needed a site that could compete with international work while operating in the Ugandan market. Clear information architecture, fast load times, and payment rails that actually work locally.',
     approach: [
-      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey — specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
+      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey: specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
       {_type: 'block', _key: 'a2', style: 'normal', children: [{_type: 'span', _key: 's2', text: 'The design direction was editorial: generous whitespace, a restrained type palette, and deliberate scale shifts between display and body type. No decoration for its own sake.', marks: []}]},
-      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose — stable, fast, and maintainable.', marks: []}]},
+      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose: stable, fast, and maintainable.', marks: []}]},
     ],
     buildDetails: [
       {_key: 'b1', key: 'Framework', value: 'Next.js'},
@@ -221,9 +221,9 @@ const PROJECTS_SEED = [
     span: 'wide',
     brief: 'The client needed a site that could compete with international work while operating in the Ugandan market. Clear information architecture, fast load times, and payment rails that actually work locally.',
     approach: [
-      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey — specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
+      {_type: 'block', _key: 'a1', style: 'normal', children: [{_type: 'span', _key: 's1', text: 'We started with the user journey: specifically how a Ugandan customer moves from discovery to checkout. Most templates assume Western infrastructure. This site was built from first principles.', marks: []}]},
       {_type: 'block', _key: 'a2', style: 'normal', children: [{_type: 'span', _key: 's2', text: 'The design direction was editorial: generous whitespace, a restrained type palette, and deliberate scale shifts between display and body type. No decoration for its own sake.', marks: []}]},
-      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose — stable, fast, and maintainable.', marks: []}]},
+      {_type: 'block', _key: 'a3', style: 'normal', children: [{_type: 'span', _key: 's3', text: 'Every technical decision was made to serve the user first, the brand second, and the developer last. The stack is boring on purpose: stable, fast, and maintainable.', marks: []}]},
     ],
     buildDetails: [
       {_key: 'b1', key: 'Framework', value: 'Next.js'},
