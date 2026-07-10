@@ -7,7 +7,7 @@ const SINGLETONS_SEED = [
     metaDescription: "twofivesix is a studio building world-class websites for Uganda's most ambitious businesses. Bank-grade engineering meets working-artist sensibility.",
     email: 'hello@twofivesix.online',
     whatsappLink: 'https://wa.me/256789062116?text=Hi+twofivesix%2C+I%27d+like+to+talk+about+a+project',
-    calendlyLink: 'https://calendly.com/twofivesix/20min',
+    calendlyLink: 'https://calendly.com/twofivesix-obaya',
   },
   {
     _id: 'homePage',
@@ -91,7 +91,7 @@ const SINGLETONS_SEED = [
     heading: "Let's build something.",
     subheading: 'Three ways to start. Pick whichever feels natural.',
     methods: [
-      {_key: 'm1', number: '01', label: 'CALL', title: 'Book a 30-minute call', body: "One call. We figure out what you're actually trying to do. No pitch, no deck, no pressure. Book a slot that works for you.", cta: {label: 'BOOK A SLOT →', href: 'https://calendly.com/twofivesix/20min'}},
+      {_key: 'm1', number: '01', label: 'CALL', title: 'Book a 30-minute call', body: "One call. We figure out what you're actually trying to do. No pitch, no deck, no pressure. Book a slot that works for you.", cta: {label: 'BOOK A SLOT →', href: 'https://calendly.com/twofivesix-obaya'}},
       {_key: 'm2', number: '02', label: 'WHATSAPP', title: 'Message on WhatsApp', body: "The fastest way to reach us. Drop a message and we'll respond within a few hours. The conversation is already built into your workflow.", cta: {label: 'OPEN WHATSAPP →', href: 'https://wa.me/256789062116?text=Hi+twofivesix%2C+I%27d+like+to+talk+about+a+project'}},
       {_key: 'm3', number: '03', label: 'EMAIL', title: 'Send an email', body: 'Prefer email? We read everything. Response within 24 hours on working days.', cta: {label: 'SEND EMAIL →', href: 'mailto:hello@twofivesix.online'}},
     ],
@@ -131,7 +131,7 @@ const SINGLETONS_SEED = [
     ],
     allTiersInclude: ['Bespoke design: no templates, no clones', 'Sanity CMS setup and training', 'Payment rails integration', 'WhatsApp Business API integration', 'Discoverability: SEO + GEO + structured data', '3 months aftercare', 'CMS training on launch day'],
     studentNote: 'A reduced rate is available for student projects and university departments. Reach out directly to discuss. Final year project or thesis site: from $500.',
-    cta: {heading: 'Not sure which tier fits?', subheading: "Book a 30-minute call. We'll figure it out together.", primary: {label: 'BOOK A FREE CALL →', href: 'https://calendly.com/twofivesix/20min'}},
+    cta: {heading: 'Not sure which tier fits?', subheading: "Book a 30-minute call. We'll figure it out together.", primary: {label: 'BOOK A FREE CALL →', href: 'https://calendly.com/twofivesix-obaya'}},
   },
   {
     _id: 'workPage',

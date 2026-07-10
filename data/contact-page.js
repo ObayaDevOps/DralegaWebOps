@@ -11,7 +11,7 @@ export const CONTACT_PAGE = {
       body:
         'One call. We figure out what you’re actually trying to do. No pitch, no deck, no pressure. ' +
         'Book a slot that works for you.',
-      cta: {label: 'BOOK A SLOT', href: 'https://calendly.com/twofivesix/20min', filled: true},
+      cta: {label: 'BOOK A SLOT', href: 'https://calendly.com/twofivesix-obaya', filled: true},
     },
     {
       number: '/02 — WHATSAPP',
