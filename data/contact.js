@@ -1,6 +1,6 @@
 export const CONTACT = {
-  email: 'obaya@twofivesix.online',
-  altEmail: 'obaya@twofivesix.online',
+  email: 'obayadevops@gmail.com',
+  altEmail: 'obayadevops@gmail.com',
   emailHref: 'mailto:hello@twofivesix.online',
   whatsappNumber: '+256789062116',
   whatsappHref: 'https://wa.me/256789062116',
