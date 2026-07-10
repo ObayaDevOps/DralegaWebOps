@@ -39,6 +39,8 @@ export default defineConfig({
             S.divider(),
             S.documentTypeListItem('project').title('Projects'),
             S.documentTypeListItem('journalPost').title('Journal'),
+            S.divider(),
+            S.documentTypeListItem('contactSubmission').title('Contact Submissions'),
           ]),
     }),
   ],
@@ -46,6 +48,8 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     templates: (templates) =>
-      templates.filter(({schemaType}) => !singletonIds.has(schemaType)),
+      templates.filter(
+        ({schemaType}) => !singletonIds.has(schemaType) && schemaType !== 'contactSubmission',
+      ),
   },
 })

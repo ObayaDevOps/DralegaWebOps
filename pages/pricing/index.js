@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import PageLayout from '../../components/layout/PageLayout';
@@ -11,6 +12,51 @@ import { mergeObj } from '../../lib/cms/merge';
 import { mergeLayoutProps } from '../../lib/cms/withLayoutProps';
 
 const p = PALETTE;
+
+const USD_TO_UGX = 3700;
+
+function convertPrice(price, currency) {
+  if (currency !== 'UGX') return price;
+  const match = String(price).match(/\$\s*([\d,]+(?:\.\d+)?)/);
+  if (!match) return price;
+  const usd = parseFloat(match[1].replace(/,/g, ''));
+  const ugx = Math.round(usd * USD_TO_UGX);
+  return String(price).replace(match[0], `UGX ${ugx.toLocaleString('en-US')}`);
+}
+
+function CurrencyToggle({ currency, onChange, variant }) {
+  const mobile = variant === 'mobile';
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div role="group" aria-label="Currency" style={{
+        display: 'inline-flex', border: `1px solid ${p.rule}`,
+        fontFamily: FONTS.mono, fontSize: mobile ? 10 : 11, letterSpacing: '0.08em',
+      }}>
+        {['USD', 'UGX'].map((cur) => (
+          <button
+            key={cur}
+            type="button"
+            onClick={() => onChange(cur)}
+            aria-pressed={currency === cur}
+            style={{
+              padding: mobile ? '8px 14px' : '9px 18px',
+              border: 'none', cursor: 'pointer',
+              fontFamily: 'inherit', fontSize: 'inherit', letterSpacing: 'inherit',
+              background: currency === cur ? p.fg : 'transparent',
+              color: currency === cur ? p.bg : p.fgDim,
+              transition: 'background 0.2s ease, color 0.2s ease',
+            }}
+          >{cur}</button>
+        ))}
+      </div>
+      {currency === 'UGX' && (
+        <span style={{ fontFamily: FONTS.mono, fontSize: mobile ? 9 : 10, letterSpacing: '0.06em', color: p.fgFaint || p.fgDim }}>
+          1 USD = {USD_TO_UGX.toLocaleString('en-US')} UGX
+        </span>
+      )}
+    </div>
+  );
+}
 
 export async function getStaticProps() {
   let cms = null;
@@ -27,6 +73,7 @@ export default function Pricing({ data, siteSettings, navLinks }) {
   const tiers = data.tiers || [];
   const allTiersInclude = data.allTiersInclude || [];
   const cta = data.cta || {};
+  const [currency, setCurrency] = useState('USD');
   return (
     <>
       <Head>
@@ -61,6 +108,9 @@ export default function Pricing({ data, siteSettings, navLinks }) {
         </section>
 
         <section style={{ padding: '0 32px 80px' }}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 20 }} data-reveal>
+            <CurrencyToggle currency={currency} onChange={setCurrency} />
+          </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 1, border: `1px solid ${p.rule}` }}>
             {tiers.map((tier, i) => (
               <div
@@ -87,7 +137,7 @@ export default function Pricing({ data, siteSettings, navLinks }) {
                 <div style={{ fontFamily: FONTS.mono, fontSize: 11, letterSpacing: '0.08em', color: tier.featured ? `${p.bg}88` : p.fgDim, marginBottom: 16 }}>/{tier.number}</div>
                 <div style={{ fontFamily: FONTS.serif, fontWeight: 300, fontSize: 'clamp(28px, 3vw, 42px)', letterSpacing: '-0.02em', color: tier.featured ? p.bg : p.fg, marginBottom: 4 }}>{tier.name}</div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 12 }}>
-                  <span style={{ fontFamily: FONTS.serif, fontWeight: 300, fontSize: 'clamp(36px, 4vw, 56px)', letterSpacing: '-0.03em', color: tier.featured ? p.bg : p.fg }}>{tier.price}</span>
+                  <span style={{ fontFamily: FONTS.serif, fontWeight: 300, fontSize: currency === 'UGX' ? 'clamp(26px, 2.8vw, 40px)' : 'clamp(36px, 4vw, 56px)', letterSpacing: '-0.03em', color: tier.featured ? p.bg : p.fg }}>{convertPrice(tier.price, currency)}</span>
                   <span style={{ fontFamily: FONTS.mono, fontSize: 11, letterSpacing: '0.06em', color: tier.featured ? `${p.bg}88` : p.fgDim }}>{tier.priceSuffix}</span>
                 </div>
                 <div style={{ fontFamily: FONTS.sans, fontSize: 14, lineHeight: 1.5, color: tier.featured ? `${p.bg}99` : p.fgDim, marginBottom: 32 }}>{tier.bestFor}</div>
@@ -125,7 +175,24 @@ export default function Pricing({ data, siteSettings, navLinks }) {
           </div>
         </section>
 
-        <section style={{ padding: '80px 32px', borderTop: `1px solid ${p.rule}` }}>
+        {data.hostingNote && (
+          <section style={{ padding: '0 32px 80px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: 24 }}>
+              <div style={{ gridColumn: '3 / span 8' }} data-reveal>
+                <div style={{
+                  padding: '28px 32px', border: `1px solid ${p.rule}`,
+                  fontFamily: FONTS.mono, fontSize: 12, letterSpacing: '0.04em',
+                  color: p.fgDim, lineHeight: 1.7,
+                }}>
+                  <div style={{ color: p.fg, marginBottom: 8 }}>/NOTE — DOMAIN &amp; HOSTING</div>
+                  {data.hostingNote}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* <section style={{ padding: '80px 32px', borderTop: `1px solid ${p.rule}` }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: 24 }}>
             <div style={{ gridColumn: 'span 2', fontFamily: FONTS.mono, fontSize: 11, letterSpacing: '0.08em', color: p.fgDim }} data-reveal>/ALL TIERS INCLUDE</div>
             <div style={{ gridColumn: 'span 10' }} data-reveal data-reveal-delay="80">
@@ -156,7 +223,7 @@ export default function Pricing({ data, siteSettings, navLinks }) {
               </div>
             </div>
           </section>
-        )}
+        )} */}
 
         <section style={{ padding: '120px 32px', background: p.fg, color: p.bg }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: 24 }}>
@@ -196,6 +263,9 @@ export default function Pricing({ data, siteSettings, navLinks }) {
           </section>
 
           <section style={{ padding: '0 20px 48px' }}>
+            <div data-mreveal style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 16 }}>
+              <CurrencyToggle currency={currency} onChange={setCurrency} variant="mobile" />
+            </div>
             {tiers.map((tier, i) => (
               <div key={tier.number || i} data-mreveal data-mreveal-delay={i * 60} style={{
                 padding: '36px 24px',
@@ -212,7 +282,7 @@ export default function Pricing({ data, siteSettings, navLinks }) {
                 <div style={{ fontFamily: FONTS.mono, fontSize: 10, letterSpacing: '0.08em', color: tier.featured ? `${p.bg}88` : p.fgDim, marginBottom: 12 }}>/{tier.number}</div>
                 <div style={{ fontFamily: FONTS.serif, fontWeight: 300, fontSize: 32, letterSpacing: '-0.02em', color: tier.featured ? p.bg : p.fg, marginBottom: 4 }}>{tier.name}</div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 10 }}>
-                  <span style={{ fontFamily: FONTS.serif, fontWeight: 300, fontSize: 44, letterSpacing: '-0.03em', color: tier.featured ? p.bg : p.fg }}>{tier.price}</span>
+                  <span style={{ fontFamily: FONTS.serif, fontWeight: 300, fontSize: currency === 'UGX' ? 30 : 44, letterSpacing: '-0.03em', color: tier.featured ? p.bg : p.fg }}>{convertPrice(tier.price, currency)}</span>
                   <span style={{ fontFamily: FONTS.mono, fontSize: 10, letterSpacing: '0.06em', color: tier.featured ? `${p.bg}88` : p.fgDim }}>{tier.priceSuffix}</span>
                 </div>
                 <div style={{ fontFamily: FONTS.sans, fontSize: 13, lineHeight: 1.5, color: tier.featured ? `${p.bg}99` : p.fgDim, marginBottom: 24 }}>{tier.bestFor}</div>
@@ -247,6 +317,15 @@ export default function Pricing({ data, siteSettings, navLinks }) {
               </div>
             ))}
           </section>
+
+          {data.hostingNote && (
+            <section style={{ padding: '0 20px 40px' }}>
+              <div data-mreveal style={{ padding: '20px', border: `1px solid ${p.rule}`, fontFamily: FONTS.mono, fontSize: 11, letterSpacing: '0.04em', color: p.fgDim, lineHeight: 1.7 }}>
+                <div style={{ color: p.fg, marginBottom: 8 }}>/NOTE — DOMAIN &amp; HOSTING</div>
+                {data.hostingNote}
+              </div>
+            </section>
+          )}
 
           <section style={{ padding: '40px 20px', borderTop: `1px solid ${p.rule}` }}>
             <div data-mreveal style={{ fontFamily: FONTS.mono, fontSize: 10, letterSpacing: '0.08em', color: p.fgDim, marginBottom: 20 }}>/ALL TIERS INCLUDE</div>

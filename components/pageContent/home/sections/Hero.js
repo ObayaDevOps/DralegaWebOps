@@ -60,7 +60,6 @@ function splitLines(text) {
 
 function DesktopHero({ hero }) {
   const taglineLines = splitLines(hero.tagline);
-  const nextLines = splitLines(hero.nextValue);
   return (
     <section style={{ padding: '0 32px', position: 'relative', minHeight: '85vh', overflow: 'hidden' }}>
       <style>{`
@@ -80,20 +79,7 @@ function DesktopHero({ hero }) {
         padding: '120px 0 88px',
         alignItems: 'start',
       }}>
-        <div style={{
-          gridColumn: 'span 2',
-          fontFamily: FONTS.mono,
-          fontSize: 11, letterSpacing: '0.08em',
-          color: p.fgDim, paddingTop: 8,
-        }} data-reveal>
-          <div>{hero.indexLabel}</div>
-          <div style={{ marginTop: 6 }}>{hero.version}</div>
-          <div style={{ marginTop: 24, height: 1, background: p.rule, width: 32 }} />
-          <div style={{ marginTop: 16 }}>{hero.coordsLat}</div>
-          <div>{hero.coordsLon}</div>
-        </div>
-
-        <div style={{ gridColumn: 'span 8' }} data-reveal data-reveal-delay="80">
+        <div style={{ gridColumn: '3 / span 8' }} data-reveal data-reveal-delay="80">
           <h1 className="tfs-hero-h1" style={{
             fontFamily: FONTS.serif, fontWeight: 400,
             fontSize: 'clamp(17px, 4.8vw, 100px)',
@@ -143,30 +129,6 @@ function DesktopHero({ hero }) {
           </div>
         </div>
 
-        <div style={{
-          gridColumn: 'span 2',
-          fontFamily: FONTS.mono,
-          fontSize: 11, letterSpacing: '0.06em',
-          color: p.fgDim, paddingTop: 8, textAlign: 'right',
-        }} data-reveal data-reveal-delay="160">
-          <div style={{ color: p.fg }}>{hero.nowLabel}</div>
-          <div style={{ marginTop: 4 }}>{hero.nowValue}</div>
-          <div style={{ marginTop: 18, color: p.fg }}>{hero.statusLabel}</div>
-          <div style={{ marginTop: 4, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <span style={{
-              width: 6, height: 6, background: p.accent2,
-              display: 'inline-block', borderRadius: '50%',
-              boxShadow: `0 0 0 3px ${p.accent2}33`,
-            }} />
-            <span>{hero.statusValue}</span>
-          </div>
-          <div style={{ marginTop: 18, color: p.fg }}>{hero.nextLabel}</div>
-          <div style={{ marginTop: 4 }}>
-            {nextLines.map((line, i) => (
-              <span key={i}>{line}{i < nextLines.length - 1 && <br />}</span>
-            ))}
-          </div>
-        </div>
       </div>
 
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 1 }}>
@@ -184,23 +146,6 @@ function MobileHero({ hero }) {
         <Iridescence color={[1, 1, 1]} mouseReact={false} amplitude={0.9} speed={0.6} />
       </div>
       <div style={{ position: 'relative', zIndex: 1 }}>
-      <div data-mreveal style={{
-        fontFamily: FONTS.mono,
-        fontSize: 10, letterSpacing: '0.08em', color: p.fgDim,
-        display: 'flex', justifyContent: 'space-between',
-        marginBottom: 28,
-      }}>
-        <span>{hero.indexLabel} · {hero.version?.replace(/^\//, '')}</span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-          <span style={{
-            width: 5, height: 5, background: p.accent2,
-            display: 'inline-block', borderRadius: '50%',
-            boxShadow: `0 0 0 3px ${p.accent2}33`,
-          }} />
-          <span>{hero.statusValue?.toUpperCase()}</span>
-        </span>
-      </div>
-
       <h1 data-mreveal data-mreveal-delay="80" style={{
         fontFamily: FONTS.serif, fontWeight: 400,
         fontSize: 'clamp(46px, 13.6vw, 68px)',

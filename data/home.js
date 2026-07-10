@@ -1,9 +1,5 @@
 export const HOME = {
   hero: {
-    indexLabel: '/INDEX 2026',
-    version: '/v 4.2',
-    coordsLat: '00°18′49″N',
-    coordsLon: '32°34′52″E',
     heading: 'Websites for',
     headingLine2: 'Uganda’s most',
     headingEmphasis: 'ambitious',
@@ -12,12 +8,6 @@ export const HOME = {
     tagline: 'Designed to compete globally.\nBuilt for how Uganda actually works.',
     credential1: 'Bank-grade engineering. Founding member of Afropocene.',
     credential2: 'Built by a former AVP Software Developer ($7T in assets) and a working artist.',
-    nowLabel: 'NOW',
-    nowValue: 'Booking Q3 2026',
-    statusLabel: 'STATUS',
-    statusValue: '2 slots open',
-    nextLabel: 'NEXT',
-    nextValue: 'Yujo Izakaya\nships 14 May',
     ctaPrimary: {label: 'SEE THE WORK', href: '#work'},
     ctaSecondary: {label: 'START A PROJECT', href: '#start'},
     marqueeItems: [
@@ -107,6 +97,8 @@ export const HOME = {
     heading: 'Tell us what you’re',
     headingEmphasis: 'building.',
     scopeOptions: ['E-commerce', 'Brand site', 'Web app', 'Booking', 'CMS rebuild', 'Brand system', 'Other'],
-    budgetOptions: ['Foundation — from $1,500', 'Commerce — from $3,500', 'Bespoke — from $7,500', 'Retainer — $800/mo', "Not sure yet"],
+    budgetOptions: ['Foundation — from $1,000', 'Commerce — from $2,000', 'Bespoke — from $3,500', 'Retainer — $250/mo', "Not sure yet"],
+    submitLabel: 'SEND BRIEF',
+    successMessage: 'Brief received. We’ll be in touch within 24 hours.',
   },
 };

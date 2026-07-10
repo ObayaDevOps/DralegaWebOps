@@ -22,6 +22,7 @@ export default defineType({
       of: [{type: 'string'}],
     }),
     defineField({name: 'studentNote', type: 'text', title: 'Student/university note', rows: 2}),
+    defineField({name: 'hostingNote', type: 'text', title: 'Domain & hosting note', rows: 3}),
     defineField({
       name: 'cta',
       type: 'object',

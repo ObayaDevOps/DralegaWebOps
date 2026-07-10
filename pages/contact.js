@@ -53,22 +53,47 @@ function CtaLink({ cta, variant = 'desktop' }) {
 }
 
 export default function Contact({ data, siteSettings, navLinks }) {
-  const [formData, setFormData] = useState({ name: '', business: '', building: '', budget: '', timeline: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', business: '', building: '', budget: '', timeline: '', website: '' });
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(false);
   const brief = data.briefSection;
   const budgetOptions = brief.budgetOptions || CONTACT_PAGE.briefSection.budgetOptions;
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+    setError(false);
     try {
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-    } catch {}
-    setSent(true);
+      if (!res.ok) throw new Error(`Request failed with ${res.status}`);
+      setSent(true);
+    } catch {
+      setError(true);
+    } finally {
+      setSubmitting(false);
+    }
   }
+
+  const errorMessage = (
+    <>
+      Something went wrong sending your brief. Please try again, or email us directly at{' '}
+      <a href="mailto:obayadevops@gmail.com" style={{ color: 'inherit' }}>obayadevops@gmail.com</a>.
+    </>
+  );
+
+  const honeypot = (
+    <input
+      type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+      style={{ position: 'absolute', left: '-9999px', height: 0, width: 0, opacity: 0 }}
+      value={formData.website} onChange={(e) => setFormData((d) => ({ ...d, website: e.target.value }))}
+    />
+  );
 
   return (
     <>
@@ -151,6 +176,7 @@ export default function Contact({ data, siteSettings, navLinks }) {
                 }}>{brief.successMessage}</div>
               ) : (
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
+                  {honeypot}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
                     <div>
                       <Label inverted>YOUR NAME</Label>
@@ -158,10 +184,16 @@ export default function Contact({ data, siteSettings, navLinks }) {
                         value={formData.name} onChange={(e) => setFormData((d) => ({ ...d, name: e.target.value }))} />
                     </div>
                     <div>
-                      <Label inverted>BUSINESS NAME</Label>
-                      <Input inverted placeholder="Nakato & Co."
-                        value={formData.business} onChange={(e) => setFormData((d) => ({ ...d, business: e.target.value }))} />
+                      <Label inverted>YOUR EMAIL</Label>
+                      <Input required inverted type="email" placeholder="amara@nakato.co"
+                        value={formData.email} onChange={(e) => setFormData((d) => ({ ...d, email: e.target.value }))} />
                     </div>
+                  </div>
+
+                  <div>
+                    <Label inverted>BUSINESS NAME</Label>
+                    <Input inverted placeholder="Nakato & Co."
+                      value={formData.business} onChange={(e) => setFormData((d) => ({ ...d, business: e.target.value }))} />
                   </div>
 
                   <div>
@@ -202,8 +234,17 @@ export default function Contact({ data, siteSettings, navLinks }) {
                       value={formData.timeline} onChange={(e) => setFormData((d) => ({ ...d, timeline: e.target.value }))} />
                   </div>
 
+                  {error && (
+                    <p style={{ fontFamily: FONTS.sans, fontSize: 14, lineHeight: 1.6, color: p.accent2, margin: 0 }}>
+                      {errorMessage}
+                    </p>
+                  )}
+
                   <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                    <Button as="button" type="submit" bg={p.accent2} color={p.fg} padding="16px 28px">{brief.submitLabel} →</Button>
+                    <Button as="button" type="submit" disabled={submitting} bg={p.accent2} color={p.fg} padding="16px 28px"
+                      style={submitting ? { opacity: 0.6, cursor: 'wait' } : undefined}>
+                      {submitting ? 'SENDING…' : `${brief.submitLabel} →`}
+                    </Button>
                   </div>
                 </form>
               )}
@@ -264,9 +305,14 @@ export default function Contact({ data, siteSettings, navLinks }) {
               <div style={{ fontFamily: FONTS.serif, fontWeight: 300, fontSize: 22, color: p.bg, letterSpacing: '-0.012em' }}>{brief.successMessage}</div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+                {honeypot}
                 <div>
                   <Label variant="mobile">YOUR NAME</Label>
                   <Input variant="mobile" required placeholder="Amara Nakato" value={formData.name} onChange={(e) => setFormData((d) => ({ ...d, name: e.target.value }))} />
+                </div>
+                <div>
+                  <Label variant="mobile">YOUR EMAIL</Label>
+                  <Input variant="mobile" required type="email" placeholder="amara@nakato.co" value={formData.email} onChange={(e) => setFormData((d) => ({ ...d, email: e.target.value }))} />
                 </div>
                 <div>
                   <Label variant="mobile">BUSINESS NAME</Label>
@@ -297,8 +343,16 @@ export default function Contact({ data, siteSettings, navLinks }) {
                   <Label variant="mobile">WHEN DO YOU WANT TO LAUNCH?</Label>
                   <Input variant="mobile" placeholder="e.g. Before end of Q3 2026" value={formData.timeline} onChange={(e) => setFormData((d) => ({ ...d, timeline: e.target.value }))} />
                 </div>
+                {error && (
+                  <p style={{ fontFamily: FONTS.sans, fontSize: 14, lineHeight: 1.6, color: p.accent2, margin: 0 }}>
+                    {errorMessage}
+                  </p>
+                )}
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                  <Button as="button" type="submit" bg={p.accent2} color={p.fg} style={{ fontSize: 11 }}>{brief.submitLabel} →</Button>
+                  <Button as="button" type="submit" disabled={submitting} bg={p.accent2} color={p.fg}
+                    style={{ fontSize: 11, ...(submitting ? { opacity: 0.6, cursor: 'wait' } : null) }}>
+                    {submitting ? 'SENDING…' : `${brief.submitLabel} →`}
+                  </Button>
                 </div>
               </form>
             )}

@@ -9,6 +9,7 @@ import metric from './objects/metric'
 
 import project from './documents/project'
 import journalPost from './documents/journalPost'
+import contactSubmission from './documents/contactSubmission'
 
 import siteSettings from './singletons/siteSettings'
 import homePage from './singletons/homePage'
@@ -32,6 +33,7 @@ export const schemaTypes = [
   // Documents
   project,
   journalPost,
+  contactSubmission,
   // Singletons
   siteSettings,
   homePage,

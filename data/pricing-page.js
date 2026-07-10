@@ -9,7 +9,7 @@ export const PRICING_PAGE = {
     {
       number: '01',
       name: 'Foundation',
-      price: '$1,500',
+      price: '$1,000',
       priceSuffix: '— starting from',
       bestFor: 'Service businesses, professional sites, brochure-style',
       featured: false,
@@ -28,7 +28,7 @@ export const PRICING_PAGE = {
     {
       number: '02',
       name: 'Commerce',
-      price: '$3,500',
+      price: '$2,000',
       priceSuffix: '— starting from',
       bestFor: 'Online stores, bookings, payment integration',
       featured: true,
@@ -47,7 +47,7 @@ export const PRICING_PAGE = {
     {
       number: '03',
       name: 'Bespoke',
-      price: '$7,500',
+      price: '$3,500',
       priceSuffix: '— starting from',
       bestFor: 'Full custom builds, Web3, complex integrations',
       featured: false,
@@ -66,11 +66,13 @@ export const PRICING_PAGE = {
     {
       number: '04',
       name: 'Retainer',
-      price: '$800',
+      price: '$250',
       priceSuffix: '/month — from',
       bestFor: 'Ongoing development, content, support',
       featured: false,
       includes: [
+        'Like having a dedicated tech team without the hassle of management',
+        'We make sure your website always works and is always up to date',
         'Dedicated monthly hours',
         'Feature development',
         'Content updates',
@@ -82,6 +84,8 @@ export const PRICING_PAGE = {
       cta: {label: 'START HERE', href: '/contact'},
     },
   ],
+  hostingNote:
+    'Alongside your build, every website carries two small running costs. Hosting is typically $20 per month and keeps your site fast, secure, and always online. Your domain name renews once a year; the exact cost varies depending on the domain you choose. We handle the setup for both and keep the costs clear from day one.',
   allTiersInclude: [
     'Bespoke design: no templates, no clones',
     'Sanity CMS setup and training',
