@@ -6,7 +6,7 @@ export const CONTACT = {
   whatsappHref: 'https://wa.me/256789062116',
   whatsappProjectHref:
     'https://wa.me/256789062116?text=Hi+twofivesix%2C+I%27d+like+to+talk+about+a+project',
-  calendlyHref: 'https://calendly.com/twofivesix/20min',
+  calendlyHref: 'https://calendly.com/twofivesix-obaya',
   instagramHref: 'https://instagram.com/twofivesix',
   linkedinHref: 'https://linkedin.com/in/obaya-dralega',
   location: 'Kampala, Uganda',
