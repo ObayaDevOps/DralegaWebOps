@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { FONTS, PALETTE } from '../../../../data/tokens';
 import { HOME } from '../../../../data/home';
 import SanityImage from '../../../primitives/SanityImage';
+import Button from '../../../primitives/Button';
 
 const p = PALETTE;
 
@@ -130,7 +131,7 @@ function DesktopLayer({ layer, i }) {
         data-reveal-delay={baseDelay}
         style={{ gridColumn: imgCol, gridRow: 1, display: 'flex', justifyContent: 'center' }}
       >
-        <FeatureImage layer={layer} variant="desktop" bg={i === 0 ? p.fg : undefined} sizeOverride={i === 1 ? 357 : undefined} />
+        <FeatureImage layer={layer} variant="desktop" bg={layer.imageBg ? p.fg : undefined} sizeOverride={layer.desktopSize} />
       </div>
 
       {/* Text */}
@@ -164,22 +165,39 @@ function DesktopLayer({ layer, i }) {
         <p data-reveal data-reveal-delay={baseDelay + 240} style={{
           fontFamily: FONTS.serif,
           fontWeight: 300,
-          fontSize: 'clamp(18px, 1.5vw, 22px)',
+          fontSize: 'clamp(21.6px, 1.8vw, 26.4px)',
           lineHeight: 1.5,
           letterSpacing: '-0.005em',
-          color: `${p.bg}bb`,
+          color: p.bg,
           margin: '0 0 4px',
         }}>{layer.subheading}</p>
 
         {(layer.bullets || []).map((b, j) => (
           <div key={j} data-reveal data-reveal-delay={baseDelay + 320 + j * 60} style={{
             fontFamily: FONTS.serif,
-            fontSize: 20,
+            fontSize: 'clamp(15.1px, 1.26vw, 18.5px)',
             letterSpacing: '0.005em',
-            color: `${p.bg}66`,
+            color: p.bg,
             lineHeight: 1.6,
-          }}>{b}</div>
+            display: 'flex',
+            gap: 12,
+          }}><span aria-hidden>-</span><span>{b}</span></div>
         ))}
+
+        {layer.cta && (
+          <div data-reveal data-reveal-delay={baseDelay + 320 + (layer.bullets?.length || 0) * 60}>
+            <Button
+              href={layer.cta.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              color={p.accent}
+              border={`${p.bg}33`}
+              style={{ marginTop: 24 }}
+            >
+              {layer.cta.label} <span aria-hidden>→</span>
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -215,10 +233,10 @@ function MobileLayer({ layer, i }) {
       <p data-mreveal data-mreveal-delay={baseDelay + 160} style={{
         fontFamily: FONTS.serif,
         fontWeight: 300,
-        fontSize: 22,
+        fontSize: 26.4,
         lineHeight: 1.5,
         letterSpacing: '-0.005em',
-        color: `${p.bg}bb`,
+        color: p.bg,
         margin: '0 0 2px',
       }}>{layer.subheading}</p>
 
@@ -227,19 +245,36 @@ function MobileLayer({ layer, i }) {
           fontFamily: FONTS.serif,
           fontSize: 18,
           letterSpacing: '0.005em',
-          color: `${p.bg}bb`,
+          color: p.bg,
           lineHeight: 1.6,
           marginBottom: 8,
-        }}>{b}</div>
+          display: 'flex',
+          gap: 12,
+        }}><span aria-hidden>-</span><span>{b}</span></div>
       ))}
+
+      {layer.cta && (
+        <div data-mreveal data-mreveal-delay={baseDelay + 240 + (layer.bullets?.length || 0) * 50}>
+          <Button
+            href={layer.cta.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            color={p.accent}
+            border={`${p.bg}33`}
+            style={{ marginTop: 16 }}
+          >
+            {layer.cta.label} <span aria-hidden>→</span>
+          </Button>
+        </div>
+      )}
 
       <div
         className="tfs-feat-img"
         data-mreveal
         data-mreveal-delay={baseDelay + 320}
-        style={{ marginTop: 32, ...(i === 0 ? { marginLeft: -20, marginRight: -20 } : {}) }}
+        style={{ marginTop: 32, ...(layer.mobileBleed ? { marginLeft: -20, marginRight: -20 } : {}) }}
       >
-        <FeatureImage layer={layer} variant="mobile" bg={i === 0 ? p.fg : undefined} sizeOverride={i === 0 ? 596 : i === 1 ? 259 : undefined} />
+        <FeatureImage layer={layer} variant="mobile" bg={layer.imageBg ? p.fg : undefined} sizeOverride={layer.mobileSize} />
       </div>
     </div>
   );

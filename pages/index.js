@@ -25,10 +25,13 @@ export async function getStaticProps() {
   );
 
   if (cms?.featuresSection?.layers?.length) {
+    const cmsLayers = cms.featuresSection.layers;
     data.featuresSection = {
       ...HOME.featuresSection,
-      layers: HOME.featuresSection.layers.map((layer, i) => {
-        const img = cms.featuresSection.layers[i]?.image;
+      layers: HOME.featuresSection.layers.map((layer) => {
+        const match = cmsLayers.find((l) => l?.label && l.label === layer.label)
+          ?? (layer.cmsIndex != null ? cmsLayers[layer.cmsIndex] : undefined);
+        const img = match?.image;
         return img?.url ? { ...layer, image: img } : layer;
       }),
     };
