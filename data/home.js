@@ -49,8 +49,6 @@ export const HOME = {
         heading: 'Online Payments with Pesapal',
         subheading: 'We have a working relationship with Pesapal and can help you:',
         bullets: [
-          'Set up your business account with Pesapal (POS card payment terminal)',
-          'Site visits to train your staff on how to use the new systems',
           'Integrate card payments into your existing accounting set-up',
           'Accept online payments from anywhere in the world',
         ],
@@ -94,6 +92,10 @@ export const HOME = {
         a: "Most sites ship in 4–8 weeks from kickoff. E-commerce builds and custom web apps typically run 8–12 weeks depending on integration complexity. We'll give you a hard timeline before anything is signed.",
       },
       {
+        q: 'Do you also do design?',
+        a: 'Yes we do. We can create whole brand identities and design systems that work across your website, social media posts, even your packaging for physical products and concepts for retail locations.',
+      },
+      {
         q: 'What do I need to provide to get started?',
         a: 'A rough idea of what you want and a willingness to give feedback. We can work from a napkin sketch, an existing site you admire, or a detailed brief. The more you share upfront, the tighter the first draft.',
       },
@@ -104,6 +106,10 @@ export const HOME = {
       {
         q: 'I already have a website. Can you redesign it?',
         a: "Absolutely. Redesigns are some of our most common engagements. We audit what's working, preserve your SEO equity where possible, and rebuild on a stack that's actually maintainable going forward.",
+      },
+      {
+        q: 'Why would I choose you when I can just vibe-code it myself?',
+        a: "Nothing is stopping you from vibe-coding your website, but your clients can tell, and it makes them question: if you're cutting corners with your website, what else is your business cutting corners with? We have over 10 years of expertise in design and coding in professional environments.",
       },
       {
         q: "I've vibe-coded a starting point for my website, can you professionalise it?",
