@@ -72,8 +72,12 @@ export const HOME = {
       {
         label: 'SANITY CMS',
         heading: 'Edit Content anywhere, anytime',
-        subheading: 'Content Operating System for the AI-era',
-        bullets: ["Also used by 'Nike', 'Samsung', 'Eurostar'"],
+        subheading: 'Sanity CMS: Content Operating System for the AI-era',
+        bullets: [
+          'Keep content fresh, relevant and correct',
+          'Keep events pages up to date',
+          "Same backend is used by 'Nike', 'Samsung' & 'Eurostar'",
+        ],
         imageCaption: 'SANITY · MOBILE BACKEND',
         cta: {label: 'LEARN MORE', href: 'https://www.sanity.io/studio'},
         cmsIndex: 1,
@@ -100,8 +104,8 @@ export const HOME = {
         a: 'A rough idea of what you want and a willingness to give feedback. We can work from a napkin sketch, an existing site you admire, or a detailed brief. The more you share upfront, the tighter the first draft.',
       },
       {
-        q: 'Do you handle Uganda payment methods?',
-        a: "Yes: MTN MoMo, Airtel Money, and Pesapal are all in our stack. We've built payment flows that work for Ugandan customers out of the box, including mobile-first checkout and USSD fallbacks where relevant.",
+        q: 'Do you handle Online and Mobile Money payments?',
+        a: "Yes: MTN MoMo, Airtel Money, and Pesapal (online & international card payments) are all in our stack. We've built payment flows that work for both Ugandan and International customers out of the box, including mobile-first checkout.",
       },
       {
         q: 'I already have a website. Can you redesign it?',
