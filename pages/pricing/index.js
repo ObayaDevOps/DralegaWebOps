@@ -145,7 +145,7 @@ export default function Pricing({ data, siteSettings, navLinks }) {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 24 }}>
                   {(tier.includes || []).map((item) => (
                     <div key={item} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                      <span style={{ color: p.accent2, fontFamily: FONTS.mono, fontSize: 12, marginTop: 1, flexShrink: 0 }}>›</span>
+                      <span style={{ color: tier.featured ? p.accent2 : p.fg, fontFamily: FONTS.mono, fontSize: 12, marginTop: 1, flexShrink: 0 }}>›</span>
                       <span style={{ fontFamily: FONTS.sans, fontSize: 14, lineHeight: 1.5, color: tier.featured ? p.bg : p.fg }}>{item}</span>
                     </div>
                   ))}
@@ -199,7 +199,7 @@ export default function Pricing({ data, siteSettings, navLinks }) {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px 40px' }}>
                 {allTiersInclude.map((item) => (
                   <div key={item} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '16px 0', borderBottom: `1px solid ${p.rule}` }}>
-                    <span style={{ color: p.accent, fontFamily: FONTS.mono, fontSize: 14, flexShrink: 0, marginTop: 1 }}>›</span>
+                    <span style={{ color: p.fg, fontFamily: FONTS.mono, fontSize: 14, flexShrink: 0, marginTop: 1 }}>›</span>
                     <span style={{ fontFamily: FONTS.sans, fontSize: 15, lineHeight: 1.55, color: p.fg }}>{item}</span>
                   </div>
                 ))}
@@ -289,7 +289,7 @@ export default function Pricing({ data, siteSettings, navLinks }) {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 20 }}>
                   {(tier.includes || []).map((item) => (
                     <div key={item} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                      <span style={{ color: p.accent2, fontFamily: FONTS.mono, fontSize: 12, marginTop: 1, flexShrink: 0 }}>›</span>
+                      <span style={{ color: tier.featured ? p.accent2 : p.fg, fontFamily: FONTS.mono, fontSize: 12, marginTop: 1, flexShrink: 0 }}>›</span>
                       <span style={{ fontFamily: FONTS.sans, fontSize: 14, lineHeight: 1.5, color: tier.featured ? p.bg : p.fg }}>{item}</span>
                     </div>
                   ))}
@@ -332,7 +332,7 @@ export default function Pricing({ data, siteSettings, navLinks }) {
             <div data-mreveal data-mreveal-delay="60" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px 24px' }}>
               {allTiersInclude.map((item) => (
                 <div key={item} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '12px 0', borderBottom: `1px solid ${p.rule}` }}>
-                  <span style={{ color: p.accent, fontFamily: FONTS.mono, fontSize: 12, flexShrink: 0, marginTop: 1 }}>›</span>
+                  <span style={{ color: p.fg, fontFamily: FONTS.mono, fontSize: 12, flexShrink: 0, marginTop: 1 }}>›</span>
                   <span style={{ fontFamily: FONTS.sans, fontSize: 13, lineHeight: 1.5, color: p.fg }}>{item}</span>
                 </div>
               ))}

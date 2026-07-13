@@ -122,9 +122,9 @@ function DesktopHero({ hero }) {
             fontSize: 12, letterSpacing: '0.02em',
             color: p.fgDim, lineHeight: 1.55,
           }}>
-            <span style={{ color: p.accent2 }}>›</span>
+            <span style={{ color: p.fg }}>›</span>
             <span style={{ color: p.fg }}>{hero.credential1}</span>
-            <span style={{ color: p.accent2 }}>›</span>
+            <span style={{ color: p.fg }}>›</span>
             <span>{hero.credential2}</span>
           </div>
         </div>
@@ -200,9 +200,9 @@ function MobileHero({ hero }) {
         display: 'grid', gridTemplateColumns: '12px 1fr',
         columnGap: 12, rowGap: 6,
       }}>
-        <span style={{ color: p.accent2 }}>›</span>
+        <span style={{ color: p.fg }}>›</span>
         <span style={{ color: p.fg }}>{hero.credential1}</span>
-        <span style={{ color: p.accent2 }}>›</span>
+        <span style={{ color: p.fg }}>›</span>
         <span>{hero.credential2}</span>
       </div>
       </div>

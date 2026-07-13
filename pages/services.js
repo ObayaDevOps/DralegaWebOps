@@ -104,7 +104,7 @@ export default function Services({ data, siteSettings, navLinks }) {
                     letterSpacing: '0.06em', color: p.fgDim, lineHeight: 1.8,
                   }}>
                     {detailsList.map((d) => (
-                      <div key={d} style={{ color: p.accent2 }}>› {d}</div>
+                      <div key={d} style={{ color: p.fg }}>› {d}</div>
                     ))}
                   </div>
                 </div>

@@ -27,6 +27,8 @@ export async function getStaticProps() {
 
 export default function About({ data, siteSettings, navLinks }) {
   const credentials = data.credentials || [];
+  const career = data.career || {};
+  const careerRoles = career.roles || [];
   const stack = data.stack || [];
   const clients = data.clients || [];
   const cta = data.cta || {};
@@ -112,7 +114,7 @@ export default function About({ data, siteSettings, navLinks }) {
                     }}>
                       <div style={{
                         fontFamily: FONTS.mono, fontSize: 11,
-                        letterSpacing: '0.1em', color: p.accent, marginBottom: 12,
+                        letterSpacing: '0.1em', color: p.fg, marginBottom: 12,
                       }}>/{c.label?.toUpperCase()}</div>
                       <p style={{
                         fontFamily: FONTS.sans,
@@ -120,6 +122,45 @@ export default function About({ data, siteSettings, navLinks }) {
                       }}>{c.body}</p>
                     </div>
                   ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {careerRoles.length > 0 && (
+          <section style={{ padding: '80px 32px', borderTop: `1px solid ${p.rule}` }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: 24 }}>
+              <div style={{ gridColumn: 'span 2', fontFamily: FONTS.mono, fontSize: 11, letterSpacing: '0.08em', color: p.fg }} data-reveal>/CAREER</div>
+              <div style={{ gridColumn: 'span 10' }}>
+                {career.intro && (
+                  <p data-reveal style={{
+                    fontFamily: FONTS.serif, fontWeight: 300, fontStyle: 'italic',
+                    fontSize: 'clamp(21px, 1.8vw, 26px)', lineHeight: 1.4,
+                    letterSpacing: '-0.005em', color: p.fg, margin: '0 0 32px',
+                  }}>{career.intro}</p>
+                )}
+                {careerRoles.map((r, i) => (
+                  <div key={r.label} data-reveal data-reveal-delay={i * 60} style={{
+                    display: 'grid', gridTemplateColumns: '220px 1fr', gap: 24,
+                    padding: '20px 0',
+                    borderTop: i === 0 ? `1px solid ${p.rule}` : 'none',
+                    borderBottom: `1px solid ${p.rule}`,
+                    alignItems: 'baseline',
+                  }}>
+                    <div style={{ fontFamily: FONTS.mono, fontSize: 12, letterSpacing: '0.1em', color: p.fg }}>/{r.label?.toUpperCase()}</div>
+                    <p style={{ fontFamily: FONTS.sans, fontSize: 15, lineHeight: 1.65, color: p.fg, margin: 0 }}>{r.body}</p>
+                  </div>
+                ))}
+                <div data-reveal data-reveal-delay="120" style={{ display: 'flex', alignItems: 'center', gap: 32, marginTop: 36, flexWrap: 'wrap' }}>
+                  {career.cv?.href && (
+                    <Button href={career.cv.href} download bg={p.fg} color={p.bg} border={p.fg} padding="14px 24px">
+                      {career.cv.label} ↓
+                    </Button>
+                  )}
+                  {career.note && (
+                    <p style={{ fontFamily: FONTS.sans, fontSize: 14, lineHeight: 1.6, color: p.fg, margin: 0, maxWidth: 520 }}>{career.note}</p>
+                  )}
                 </div>
               </div>
             </div>
@@ -139,7 +180,7 @@ export default function About({ data, siteSettings, navLinks }) {
                     borderBottom: `1px solid ${p.rule}`,
                     alignItems: 'baseline',
                   }}>
-                    <div style={{ fontFamily: FONTS.mono, fontSize: 12, letterSpacing: '0.1em', color: p.accent }}>/{s.label}</div>
+                    <div style={{ fontFamily: FONTS.mono, fontSize: 12, letterSpacing: '0.1em', color: p.fg }}>/{s.label}</div>
                     <div style={{ fontFamily: FONTS.serif, fontWeight: 300, fontSize: 'clamp(21px, 1.8vw, 26px)', color: p.fg, lineHeight: 1.4, letterSpacing: '-0.005em' }}>
                       {(s.items || []).join(' · ')}
                     </div>
@@ -240,10 +281,41 @@ export default function About({ data, siteSettings, navLinks }) {
               <div data-mreveal style={{ fontFamily: FONTS.mono, fontSize: 10, letterSpacing: '0.08em', color: p.fg, marginBottom: 20 }}>/CREDENTIALS</div>
               {credentials.map((c, i) => (
                 <div key={c.label} data-mreveal data-mreveal-delay={i * 50} style={{ padding: '16px 0', borderBottom: `1px solid ${p.rule}` }}>
-                  <div style={{ fontFamily: FONTS.mono, fontSize: 10, letterSpacing: '0.1em', color: p.accent, marginBottom: 8 }}>/{c.label?.toUpperCase()}</div>
+                  <div style={{ fontFamily: FONTS.mono, fontSize: 10, letterSpacing: '0.1em', color: p.fg, marginBottom: 8 }}>/{c.label?.toUpperCase()}</div>
                   <p style={{ fontFamily: FONTS.sans, fontSize: 15, lineHeight: 1.65, color: p.fg, margin: 0 }}>{c.body}</p>
                 </div>
               ))}
+            </section>
+          )}
+
+          {careerRoles.length > 0 && (
+            <section style={{ padding: '40px 20px', borderTop: `1px solid ${p.rule}` }}>
+              <div data-mreveal style={{ fontFamily: FONTS.mono, fontSize: 10, letterSpacing: '0.08em', color: p.fg, marginBottom: 20 }}>/CAREER</div>
+              {career.intro && (
+                <p data-mreveal style={{ fontFamily: FONTS.serif, fontWeight: 300, fontStyle: 'italic', fontSize: 20, lineHeight: 1.4, letterSpacing: '-0.005em', color: p.fg, margin: '0 0 16px' }}>
+                  {career.intro}
+                </p>
+              )}
+              {careerRoles.map((r, i) => (
+                <div key={r.label} data-mreveal data-mreveal-delay={i * 50} style={{ padding: '16px 0', borderBottom: `1px solid ${p.rule}` }}>
+                  <div style={{ fontFamily: FONTS.mono, fontSize: 10, letterSpacing: '0.1em', color: p.fg, marginBottom: 8 }}>/{r.label?.toUpperCase()}</div>
+                  <p style={{ fontFamily: FONTS.sans, fontSize: 15, lineHeight: 1.65, color: p.fg, margin: 0 }}>{r.body}</p>
+                </div>
+              ))}
+              <div data-mreveal data-mreveal-delay="100" style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 24 }}>
+                {career.cv?.href && (
+                  <a href={career.cv.href} download style={{
+                    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                    padding: '16px 18px', borderRadius: 2, background: p.fg, color: p.bg,
+                    fontFamily: FONTS.mono, fontSize: 12, letterSpacing: '0.08em', textDecoration: 'none',
+                  }}>
+                    <span>{career.cv.label}</span><span aria-hidden>↓</span>
+                  </a>
+                )}
+                {career.note && (
+                  <p style={{ fontFamily: FONTS.sans, fontSize: 14, lineHeight: 1.6, color: p.fg, margin: 0 }}>{career.note}</p>
+                )}
+              </div>
             </section>
           )}
 
@@ -255,7 +327,7 @@ export default function About({ data, siteSettings, navLinks }) {
                   display: 'grid', gridTemplateColumns: '80px 1fr', gap: 16,
                   padding: '16px 0', borderBottom: `1px solid ${p.rule}`, alignItems: 'baseline',
                 }}>
-                  <div style={{ fontFamily: FONTS.mono, fontSize: 11, letterSpacing: '0.1em', color: p.accent }}>/{s.label}</div>
+                  <div style={{ fontFamily: FONTS.mono, fontSize: 11, letterSpacing: '0.1em', color: p.fg }}>/{s.label}</div>
                   <div style={{ fontFamily: FONTS.serif, fontWeight: 300, fontSize: 20, lineHeight: 1.4, letterSpacing: '-0.005em', color: p.fg }}>{(s.items || []).join(' · ')}</div>
                 </div>
               ))}

@@ -39,6 +39,29 @@ export const ABOUT_PAGE = {
     {label: 'Builder', body: 'Over 40 projects shipped since 2021. E-commerce, hospitality, healthcare, finance, arts. All built to last.'},
     {label: 'Educator', body: 'Trained clients on Sanity CMS, payment integrations, and SEO fundamentals. The work doesn’t end at launch.'},
   ],
+  career: {
+    intro: 'The bank years, in order.',
+    roles: [
+      {
+        label: 'University',
+        body: 'He graduated with first class honours in Computer Science from the University of Manchester, and had already secured his job offer from the bank in his second year.',
+      },
+      {
+        label: 'Credit e-Trading',
+        body: 'He started in Credit e-Trading, connecting a US bond brokerage to Credit Suisse’s internal systems for electronic bond trading.',
+      },
+      {
+        label: 'FX Risk Technology',
+        body: 'From there he moved into Big Data engineering in FX Risk Technology, working on systems that processed terabytes of data per second across every FX region worldwide.',
+      },
+      {
+        label: 'Equity Derivatives',
+        body: 'He then worked in Equity Derivatives, building real-time pricing engines for traders.',
+      },
+    ],
+    cv: {label: 'DOWNLOAD CV (PDF)', href: '/Obaya-Dralega-CV.pdf'},
+    note: 'One note: Obaya’s LinkedIn account was hacked, and he is actively working to reinstate it. (If you work at LinkedIn, please help!)',
+  },
   stack: [
     {label: 'BUILD', items: ['Next.js', 'TypeScript', 'React', 'Postgres', 'Headless CMS', 'Sanity']},
     {label: 'PAYMENTS', items: ['Pesapal', 'DPO', 'MTN MoMo', 'Airtel Money', 'Shopify', 'PayPal']},

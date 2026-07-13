@@ -110,7 +110,7 @@ export default function Journal({ page, posts, siteSettings, navLinks }) {
               <div style={{ gridColumn: '11 / span 2', display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-end' }}>
                 <span style={{
                   fontFamily: FONTS.mono, fontSize: 12,
-                  letterSpacing: '0.08em', color: p.accent,
+                  letterSpacing: '0.08em', color: p.fg,
                 }}>READ →</span>
               </div>
             </Link>
@@ -197,7 +197,7 @@ export default function Journal({ page, posts, siteSettings, navLinks }) {
                 <p style={{ fontFamily: FONTS.sans, fontSize: 14, lineHeight: 1.65, color: p.fgDim, margin: '0 0 20px' }}>{featured.blurb}</p>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0', borderTop: `1px solid ${p.rule}`, borderBottom: `1px solid ${p.rule}`, fontFamily: FONTS.mono, fontSize: 12, letterSpacing: '0.08em' }}>
                   <span style={{ color: p.fgDim }}>{formatReadTime(featured.readTime)} read</span>
-                  <span style={{ color: p.accent }}>READ →</span>
+                  <span style={{ color: p.fg }}>READ →</span>
                 </div>
               </Link>
             </section>
